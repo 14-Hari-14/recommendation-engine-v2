@@ -1,0 +1,35 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & version
+.env
+env/
+*.env
+
+# Data artifacts (never commit large dumps / generated files)
+data/
+*.sqlite
+*.db
+*.faiss
+*.npy
+*.csv
+
+# Local IDE / tooling
+.qodo/
+
+# Machine-specific
+.vscode/
+.idea/
+.DS_Store
+
+# Project internal docs (session context, not for public repo)
+CONTEXT.md
+.python-version
+docs/backend-guide.md
+docs/provider-comparison.md

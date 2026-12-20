@@ -1,0 +1,74 @@
+// request for the recommendation engine
+{
+    "query": "revenge and political manipulation",
+    "media_type": ["manga", "manhwa", "manhua"],
+    "format": ["one-shot", "anthology"], // works as OR, empty = all
+    "filters":{
+        "genres": [], // empty = no restrictions
+        "themes":{
+            "required_tags": [],
+            "preferred_tags": [],
+            "excluded_tags": []
+        },
+        "nsfw": ["safe", "suggestive", "erotic", "pornographic"], // allow list, default/empty = safe, works like AND
+        "ratings_min": 0,
+        "ratings_max": 100,
+        "popularity_min": 0, // likes or something similar if present in db
+        "popularity_max": 100, // open ended, like above 10k+ likes
+        "demographic": ["shojo", "shonen", "seinen", "josei"]
+    },
+    "limit": 20 // default, user or ui can change
+}
+
+// response from the recommendation engine
+{
+    "results":[
+        {
+            "id": 1234, // mangabaka id
+            "title": "the title of the recommended series",
+            "alternative_titles": ["alternative titles"],
+            "external_ids": { // could also be empty
+                "anilist": 123456,
+                "mal": 67890
+            },
+            "cover_img": "the url for the cover image",
+            "media_type": "manhwa",
+            "format": "one-shot",
+            "description": "description/synopsis of the series",
+            "status": "completed", // other values: ongoing, dropped, on-hiatus
+            "genres": ["genre1", "genre2"],
+            "tags": ["tag1", "tag2"],
+            "rating": 87, // score from mangabaka db (0-100)
+            "popularity": 5000, // likes or something similar if present in db
+            "recommendation_score": 84, // 0-100, higher = better. similarity score from the engine (query vs synopsis for now, could become a blended score later)
+            "relations":{
+                "prequels": [],
+                "sequels": [],
+                "adaptations": [],
+                "spin_offs": []
+            }
+        }
+    ]
+}
+
+// similar request - only id is required, rest is optional for refinement
+{
+    "id": 1234, // mangabaka id of the current title
+    "media_type": ["manga", "manhwa", "manhua"],
+    "format": [],
+    "filters":{
+        "genres": [],
+        "themes":{
+            "required_tags": [],
+            "preferred_tags": [],
+            "excluded_tags": []
+        },
+        "nsfw": ["safe", "suggestive", "erotic", "pornographic"],
+        "ratings_min": 0,
+        "ratings_max": 100,
+        "popularity_min": 0,
+        "popularity_max": 100,
+        "demographic": []
+    },
+    "limit": 10 // lower default so the ui isnt overloaded
+}
